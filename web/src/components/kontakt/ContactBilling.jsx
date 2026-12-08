@@ -6,7 +6,10 @@ import Vizitka from './Vizitka.jsx'
 /**
  * Spodek kontaktní stránky ve třech sloupcích: fakturační údaje, mapa sídla
  * a vizitka. Mapa stojí uprostřed — patří k adrese nalevo i ke kontaktu
- * napravo a v užším sloupci přestane přebíjet zbytek stránky.
+ * napravo — a bere si z trojice nejvíc místa, protože je to jediný prvek,
+ * ze kterého se dá něco vyčíst až po přiblížení. Fakturační údaje vedle ní
+ * jsou jen pár řádků, které si nikdo nečte dvakrát, takže vystačí s úzkým
+ * sloupcem a drobnějším písmem.
  */
 export default function ContactBilling() {
   return (
@@ -14,7 +17,7 @@ export default function ContactBilling() {
       <div className="mx-auto w-full max-w-[82rem] px-5 sm:px-8">
         <div aria-hidden className="h-px w-full bg-white/[0.09]" />
 
-        <div className="grid gap-x-10 gap-y-12 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)_minmax(0,21rem)] lg:pt-14">
+        <div className="grid gap-x-9 gap-y-12 pt-12 lg:grid-cols-[minmax(0,16.5rem)_minmax(0,1fr)_minmax(0,19rem)] lg:pt-14">
           {/* ── Fakturační údaje ───────────────────────────────────── */}
           <div>
             <p className="lp-eyebrow flex items-center gap-4">
@@ -22,19 +25,19 @@ export default function ContactBilling() {
               <span aria-hidden className="h-px w-10 bg-[var(--lp-pink)]" />
             </p>
 
-            <div className="mt-7 flex gap-5">
+            <div className="mt-6 flex gap-3.5">
               <Building2
-                size={28}
-                strokeWidth={1.7}
+                size={20}
+                strokeWidth={1.8}
                 aria-hidden
                 className="mt-0.5 shrink-0 text-[#a78bfa]"
               />
-              <dl className="grid gap-x-10 gap-y-5 text-[0.96rem] leading-[1.6]">
+              <dl className="grid gap-y-4 text-[0.86rem] leading-[1.55]">
                 <div>
-                  <dt className="text-[1.08rem] font-semibold leading-snug text-white">
+                  <dt className="text-[0.95rem] font-semibold leading-snug text-white">
                     {fakturace.nazev}
                   </dt>
-                  <dd className="mt-2 text-white/70">
+                  <dd className="mt-1.5 text-white/70">
                     {fakturace.ulice}
                     <br />
                     {fakturace.mesto}
@@ -49,7 +52,7 @@ export default function ContactBilling() {
                   <dd>
                     DIČ: <span className="text-white/90">{fakturace.dic}</span>
                   </dd>
-                  <dd className="mt-2 text-[0.88rem] text-white/45">
+                  <dd className="mt-1.5 text-[0.8rem] leading-snug text-white/45">
                     {fakturace.spisovaZnacka}
                     <br />
                     {fakturace.dph}
@@ -60,7 +63,7 @@ export default function ContactBilling() {
           </div>
 
           {/* ── Mapa sídla ─────────────────────────────────────────── */}
-          <div className="lg:border-l lg:border-white/[0.09] lg:pl-10">
+          <div className="lg:border-l lg:border-white/[0.09] lg:pl-9">
             <p className="lp-eyebrow flex items-center gap-4">
               Kde nás najdete
               <span aria-hidden className="h-px w-10 bg-[var(--lp-cyan)]" />
@@ -72,7 +75,7 @@ export default function ContactBilling() {
           </div>
 
           {/* ── Vizitka do telefonu ────────────────────────────────── */}
-          <div className="lg:border-l lg:border-white/[0.09] lg:pl-10">
+          <div className="lg:border-l lg:border-white/[0.09] lg:pl-9">
             <p className="lp-eyebrow flex items-center gap-4">
               Vizitka do telefonu
               <span aria-hidden className="h-px w-10 bg-[#a78bfa]" />

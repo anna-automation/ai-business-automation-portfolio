@@ -133,6 +133,8 @@ const PAGES = [
   { file: 'AutomationsPage', route: '/automatizace' },
   { file: 'AudiencesPage', route: '/pro-koho' },
   { file: 'LearningPage', route: '/skoleni' },
+  { file: 'CenikPage', route: '/cenik' },
+  { file: 'ONasPage', route: '/o-nas' },
   { file: 'AboutPage', route: '/o-mne' },
   { file: 'ContactPage', route: '/kontakt' },
   { file: 'LegalPage', route: '/ochrana-osobnich-udaju', props: { doc: 'privacy' } },

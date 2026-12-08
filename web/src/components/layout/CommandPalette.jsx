@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CornerDownLeft,
   FolderGit2,
-  Languages,
   LayoutGrid,
   Moon,
   Search,
@@ -18,6 +17,7 @@ import { usePrefs } from '../../lib/prefs.jsx'
 import { useT } from '../../lib/i18n.jsx'
 import { products } from '../../data/products.js'
 import { audiences } from '../../data/audiences.js'
+import { projekty } from '../../data/ukazkyNaMiru.js'
 import { Kbd } from '../ui/primitives.jsx'
 
 /**
@@ -29,7 +29,7 @@ import { Kbd } from '../ui/primitives.jsx'
 export default function CommandPalette({ open, onClose }) {
   const { t, lang, pick } = useT()
   const navigate = useNavigate()
-  const { toggleTheme, toggleLang, theme, motion: motionPref, setMotion } = usePrefs()
+  const { toggleTheme, theme, motion: motionPref, setMotion } = usePrefs()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef(null)
@@ -51,6 +51,14 @@ export default function CommandPalette({ open, onClose }) {
       label: pick(p.title),
       hint: pick(p.tagline),
       to: `/ukazky/${p.slug}`,
+    }))
+
+    // Ukázky bez vlastní stránky — palet je pošle na kotvu v rozcestníku.
+    const naMiruItems = projekty.map((p) => ({
+      id: `namiru-${p.id}`,
+      label: p.title,
+      hint: p.body,
+      to: `/ukazky#${p.druh}`,
     }))
 
     const automationItems = automationsCatalog.map((a) => ({
@@ -75,12 +83,6 @@ export default function CommandPalette({ open, onClose }) {
         run: toggleTheme,
       },
       {
-        id: 'act-lang',
-        label: lang === 'cs' ? 'Switch to English' : 'Přepnout do češtiny',
-        icon: Languages,
-        run: toggleLang,
-      },
-      {
         id: 'act-motion',
         label: motionPref === 'reduced' ? t('motion.on') : t('motion.off'),
         icon: Waves,
@@ -90,11 +92,11 @@ export default function CommandPalette({ open, onClose }) {
 
     return [
       { key: 'palette.pages', items: [...pages, ...audienceItems] },
-      { key: 'palette.products', items: productItems },
+      { key: 'palette.products', items: [...productItems, ...naMiruItems] },
       { key: 'palette.automations', items: automationItems },
       { key: 'palette.actions', items: actions },
     ]
-  }, [t, lang, pick, theme, motionPref, toggleTheme, toggleLang, setMotion])
+  }, [t, lang, pick, theme, motionPref, toggleTheme, setMotion])
 
   const filtered = useMemo(() => {
     const q = fold(query.trim())

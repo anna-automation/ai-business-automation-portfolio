@@ -1113,18 +1113,6 @@ html[data-motion='reduced'] .lp-arrows {
   border-radius: 99px;
 }
 
-.lp-lang {
-  display: flex;
-  align-items: center;
-  gap: 0.1rem;
-  height: 2.6rem;
-  padding: 0 0.4rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(255 255 255 / 0.1);
-}
-
-
 /* V patičce není dole místo — návrhy se rozbalí nahoru. */
 .lp-search-navrhy-nahoru {
   top: auto;
@@ -1155,19 +1143,43 @@ html[data-motion='reduced'] .lp-arrows {
   background: #0a0818;
 }
 
-/* Kompaktní mapa do sloupce mezi fakturační údaje a vizitku. Štítek v ní
-   neopakuje adresu — ta stojí hned vedle — a drží jen akce. */
+/* Mapa do sloupce mezi fakturační údaje a vizitku. Je to nejširší ze tří
+   sloupců, takže potřebuje i výšku — jinak by z ní byla štěrbina.
+   Štítek naopak zůstává drobný a jen v rohu: mapa má být vidět, ne přelepená. */
 .lp-mapa--kompakt .lp-mapa-plocha {
-  height: clamp(15rem, 22vw, 18.5rem);
+  height: clamp(17rem, 26vw, 23rem);
 }
 
 .lp-mapa--kompakt .lp-mapa-stitek {
-  left: 0.75rem;
-  top: 0.75rem;
-  right: 0.75rem;
-  max-width: none;
-  border-radius: 0.85rem;
-  padding: 0.7rem 0.85rem;
+  left: 0.7rem;
+  top: 0.7rem;
+  right: auto;
+  max-width: 14.5rem;
+  border-radius: 0.8rem;
+  border-color: rgb(255 255 255 / 0.1);
+  padding: 0.6rem 0.7rem;
+  box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.95);
+}
+
+/* Drobnější sazba uvnitř štítku — adresa stojí stejně hned vedle v údajích. */
+.lp-mapa--kompakt .lp-mapa-stitek p:first-child {
+  font-size: 0.88rem;
+}
+
+.lp-mapa--kompakt .lp-mapa-stitek p:first-child svg {
+  width: 14px;
+  height: 14px;
+}
+
+.lp-mapa--kompakt .lp-mapa-stitek p + p {
+  font-size: 0.8rem;
+}
+
+.lp-mapa--kompakt .lp-mapa-tlacitko {
+  min-height: 1.85rem;
+  padding: 0 0.6rem;
+  font-size: 0.75rem;
+  gap: 0.3rem;
 }
 
 .lp-mapa--kompakt .lp-mapa-napoveda {
@@ -1344,4 +1356,21 @@ html[data-motion='reduced'] .lp-arrows {
   .lp-mapa-znacka .lp-mapa-tep {
     animation: none;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Stránka „O nás"
+   --------------------------------------------------------------------------- */
+
+/* Portrét v rohu karty. Pravá a spodní hrana sedí na hraně karty, levá a
+   horní se rozplývají — jinak by uprostřed karty stál ostrý výstřižek.
+   Každou osu nese jeden spád, skládané masky se napříč prohlížeči nechovají
+   stejně (viz `.lp-contact-foto`). */
+.lp-tym-foto {
+  --lp-tym-maska: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.5) 12%, #000 30%, #000 100%),
+    linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.5) 14%, #000 34%, #000 100%);
+  -webkit-mask-image: var(--lp-tym-maska);
+  mask-image: var(--lp-tym-maska);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Languages, Menu, Search, Waves, X } from 'lucide-react'
+import { Menu, Search, Waves, X } from 'lucide-react'
 import { cn } from '../../lib/utils.js'
 import { usePrefs } from '../../lib/prefs.jsx'
 import { useT } from '../../lib/i18n.jsx'
@@ -18,8 +18,8 @@ const NAV = [
 ]
 
 export default function Header({ onOpenPalette }) {
-  const { t, lang } = useT()
-  const { toggleLang, motion: motionPref, setMotion, reducedMotion } = usePrefs()
+  const { t } = useT()
+  const { motion: motionPref, setMotion, reducedMotion } = usePrefs()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const location = useLocation()
@@ -112,18 +112,6 @@ export default function Header({ onOpenPalette }) {
                   onClick={() => setMotion(motionPref === 'reduced' ? 'full' : 'reduced')}
                   className="hidden sm:grid"
                 />
-              </Tooltip>
-
-              <Tooltip content={t('lang.toggle')}>
-                <button
-                  type="button"
-                  onClick={toggleLang}
-                  aria-label={t('lang.toggle')}
-                  className="flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-text-soft transition-all duration-300 hover:bg-surface-2 hover:text-text"
-                >
-                  <Languages size={15.5} strokeWidth={2} />
-                  <span className="font-mono text-[0.72rem] font-semibold uppercase">{lang}</span>
-                </button>
               </Tooltip>
 
               <Button

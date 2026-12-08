@@ -1,4 +1,4 @@
-import { PillButton } from './parts.jsx'
+﻿import { PillButton } from './parts.jsx'
 
 /**
  * Hero: vlevo tvrzení ve třech řádcích a jedna akce, vpravo portrét v neonovém
@@ -49,26 +49,29 @@ export default function LandingHero() {
       />
 
       {/* --- text --- */}
-      <div className="relative z-10 mx-auto w-full max-w-[82rem] px-5 pb-20 pt-36 sm:px-8 sm:pt-44 lg:pb-24 lg:pt-52">
+      <div className="relative z-10 mx-auto w-full max-w-[82rem] px-5 pb-16 pt-36 sm:px-8 sm:pt-44 lg:pb-24 lg:pt-52">
         <div className="max-w-[34rem] lg:max-w-[38rem]">
           <h1 className="text-[var(--lp-ink)] drop-shadow-[0_2px_24px_rgb(7_6_15/0.9)]">
-            <span className="block text-[clamp(2.9rem,7vw,5.6rem)]">Přestaňte</span>
-            <span className="block text-[clamp(2.9rem,7vw,5.6rem)]">dělat rutinu</span>
-            <span className="mt-3 block text-[clamp(1.75rem,4.1vw,3.3rem)]">
-              Nechte to <span className="text-[var(--lp-pink)]">makat samo</span>
+            <span className="block text-[clamp(2.5rem,5.8vw,4.6rem)] leading-[1.04]">
+              Vaše AI má adresu.
+            </span>
+            <span className="mt-1 block text-[clamp(2.5rem,5.8vw,4.6rem)] leading-[1.04] text-[var(--lp-pink)]">
+              Tu vaši.
             </span>
           </h1>
 
-          {/* Jeden řádek: text-nowrap drží větu pohromadě, velikost se tomu přizpůsobí. */}
-          <p className="mt-7 whitespace-nowrap text-[clamp(0.95rem,1.45vw,1.3rem)] leading-[1.45] text-white/80">
-            Automatizace šetří čas, peníze a nervy.
+          {/* Delší věta se musí umět zalomit — nowrap by ji vytlačil mimo obrazovku. */}
+          <p className="mt-7 text-[clamp(0.95rem,1.45vw,1.3rem)] leading-[1.45] text-white/80">
+            Postavíme vám AI server přímo ve firmě. Nad vašimi dokumenty může pracovat i bez internetu.
           </p>
 
-          <PillButton to="/ukazky" size="lg" className="mt-9">
-            Prohlédnout ukázky
+          <PillButton to="/kontakt" size="lg" className="mt-9">
+            Probrat vlastní AI sestavu
           </PillButton>
         </div>
       </div>
     </section>
   )
 }
+
+

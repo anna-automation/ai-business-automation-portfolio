@@ -347,6 +347,42 @@
   animation: abl-float 5s ease-in-out infinite;
 }
 
+/* ---------------------------------------------------------------------------
+   KLIDNÉ VZNÁŠENÍ KARET
+
+   Když má návštěvník pohyb zapnutý, nemá stránka stát jako obrázek — karty se
+   nepatrně zvedají a klesají. Má to být na hranici viditelnosti: pár pixelů,
+   dlouhá perioda. Nic, co by tahalo oko od textu.
+
+   Fáze se řídí vlastností `--abl-faze` (index karty). Delay je záporný, takže
+   každá karta nastartuje rovnou uprostřed svého cyklu — nikdo nečeká, než se
+   rozjede, a přesto se karty nehýbou jako jeden kus.
+
+   Záměrně je to CSS, ne framer-motion: pravidlo pro omezený pohyb na konci
+   tohohle souboru pak animaci vypne samo, bez další práce v komponentě.
+   --------------------------------------------------------------------------- */
+@keyframes abl-vznos {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.abl-vznos {
+  animation: abl-vznos 9s ease-in-out infinite;
+  animation-delay: calc(var(--abl-faze, 0) * -1.5s);
+}
+
+/* Kdo si na kartu najede myší nebo do ní vstoupí tabulátorem, chce číst nebo
+   klikat — pod rukou se mu nic hýbat nebude. */
+.abl-vznos:hover,
+.abl-vznos:focus-within {
+  animation-play-state: paused;
+}
+
 .skeleton {
   position: relative;
   overflow: hidden;

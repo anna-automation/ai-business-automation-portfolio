@@ -65,7 +65,10 @@ export default function LearningPage() {
             const tone = TONE[course.tone] ?? TONE.accent
             return (
               <Reveal key={course.id} y={22} delay={0.06 * index}>
-                <article className={cn('card h-full overflow-hidden p-6 sm:p-7', tone.border)}>
+                <article
+                  className={cn('card abl-vznos h-full overflow-hidden p-6 sm:p-7', tone.border)}
+                  style={{ '--abl-faze': index }}
+                >
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Badge tone={course.tone}>{pick(course.length)}</Badge>
                   </div>

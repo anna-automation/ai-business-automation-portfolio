@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import './components/landing/landing.css'
 import LandingHeader from './components/landing/LandingHeader.jsx'
 import LandingFooter from './components/landing/LandingFooter.jsx'
@@ -18,6 +18,8 @@ const AutomationsPage = lazy(() => import('./pages/AutomationsPage.jsx'))
 const AutomationDetailPage = lazy(() => import('./pages/AutomationDetailPage.jsx'))
 const AudiencesPage = lazy(() => import('./pages/AudiencesPage.jsx'))
 const LearningPage = lazy(() => import('./pages/LearningPage.jsx'))
+const CenikPage = lazy(() => import('./pages/CenikPage.jsx'))
+const ONasPage = lazy(() => import('./pages/ONasPage.jsx'))
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'))
@@ -41,18 +43,21 @@ function ScrollManager() {
   return null
 }
 
+/**
+ * Obal stránky. Nová stránka se jen nadechne dovnitř — odchozí animaci tu
+ * schválně nemáme: s `v7_startTransition` v routeru ji `AnimatePresence`
+ * nedokončí a další stránka se pak vůbec nevykreslí (adresa se změní, obsah
+ * zůstane starý). Nádech navíc stojí zlomek vteřiny, odchod by stál stránku.
+ */
 function PageShell({ children }) {
   const { reducedMotion } = usePrefs()
-  const location = useLocation()
 
-  if (reducedMotion) return <div key={location.pathname}>{children}</div>
+  if (reducedMotion) return <div>{children}</div>
 
   return (
     <motion.div
-      key={location.pathname}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
@@ -70,6 +75,8 @@ function AppRoutes({ location }) {
       <Route path="/automatizace/:slug" element={<AutomationDetailPage />} />
       <Route path="/pro-koho" element={<AudiencesPage />} />
       <Route path="/skoleni" element={<LearningPage />} />
+      <Route path="/cenik" element={<CenikPage />} />
+      <Route path="/o-nas" element={<ONasPage />} />
       <Route path="/o-mne" element={<AboutPage />} />
       <Route path="/kontakt" element={<ContactPage />} />
       <Route path="/ochrana-osobnich-udaju" element={<LegalPage doc="privacy" />} />
@@ -101,9 +108,8 @@ export default function App() {
   // Celý web běží v jednom světě: tmavé pozadí, neonová hlavička i patička.
   // Stránky, které si nesou vlastní úvodní blok, jen nedostanou odsazení
   // shora — hlavičku pod sebou řeší samy ve svém hero.
-  const VLASTNI_HERO = ['/', '/kontakt', '/ukazky']
+  const VLASTNI_HERO = ['/', '/kontakt', '/ukazky', '/o-nas']
   const vlastniHero = VLASTNI_HERO.includes(location.pathname)
-  const uvodka = location.pathname === '/'
 
   useEffect(() => {
     document.documentElement.dataset.landing = 'on'
@@ -136,21 +142,13 @@ export default function App() {
 
       <div className="lp relative min-h-screen">
         <Backdrop />
-        <LandingHeader onOpenPalette={() => setPaletteOpen(true)} />
+        <LandingHeader />
 
         <main id="obsah" className={vlastniHero ? undefined : 'relative z-10 pt-28 lg:pt-32'}>
           <Suspense fallback={<RouteLoader />}>
-            {/* Úvodka jde mimo přechodovou animaci — AnimatePresence s ní exit
-                nedokončí a další stránka se pak nevykreslí. */}
-            {uvodka ? (
+            <PageShell key={location.pathname}>
               <AppRoutes location={location} />
-            ) : (
-              <AnimatePresence mode="wait" initial={false}>
-                <PageShell key={location.pathname}>
-                  <AppRoutes location={location} />
-                </PageShell>
-              </AnimatePresence>
-            )}
+            </PageShell>
           </Suspense>
         </main>
 

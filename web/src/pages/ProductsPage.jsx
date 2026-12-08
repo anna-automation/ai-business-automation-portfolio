@@ -4,7 +4,7 @@ import { useDocumentTitle, useMetaDescription } from '../lib/useDocumentTitle.js
 export default function ProductsPage() {
   useDocumentTitle('Ukázky — MAKÁSAMO')
   useMetaDescription(
-    'Konkrétní automatizace, workflow a AI řešení z praxe. Filtrovat můžete podle cílové skupiny, kategorie nebo použitých nástrojů.'
+    'Automatizace, aplikace na míru, lokální AI a elektronika z praxe. Interaktivní ukázky si vyzkoušíte rovnou v prohlížeči.'
   )
 
   return <Ukazky />

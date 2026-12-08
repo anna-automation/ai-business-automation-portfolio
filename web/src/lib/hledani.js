@@ -3,6 +3,7 @@ import { fold } from './utils.js'
 import { products } from '../data/products.js'
 import { audiences } from '../data/audiences.js'
 import { pillars } from '../data/pillars.js'
+import { druhy, projekty } from '../data/ukazkyNaMiru.js'
 
 /**
  * Vyhledávání pro našeptávač v hlavičce.
@@ -76,9 +77,10 @@ function kmeny(text) {
 
 const STRANKY = [
   { nazev: 'Ukázky', popis: 'Interaktivní ukázky automatizací', cesta: '/ukazky' },
+  { nazev: 'O nás', popis: 'Kdo za MAKÁSAMO stojí — dvojice, co to staví', cesta: '/o-nas' },
   { nazev: 'Pro koho', popis: 'Řešení podle oboru a velikosti firmy', cesta: '/pro-koho' },
   { nazev: 'Školení', popis: 'Kurzy, workshopy a materiály pro tým', cesta: '/skoleni' },
-  { nazev: 'Ceník', popis: 'Kolik to stojí a co za to dostanete', cesta: '/kontakt' },
+  { nazev: 'Ceník', popis: 'Kalkulačka ceny — cloud, nebo lokálně na vašem železe', cesta: '/cenik' },
   { nazev: 'Automatizace', popis: 'Katalog hotových workflow', cesta: '/automatizace' },
   { nazev: 'O mně', popis: 'Kdo za MAKÁSAMO stojí', cesta: '/o-mne' },
   { nazev: 'Kontakt', popis: 'Napište nám, ozveme se do 24 hodin', cesta: '/kontakt' },
@@ -111,6 +113,18 @@ function postavIndex() {
       popis: p.tagline.cs,
       klicova: [...p.stack, ...(p.categories ?? [])],
       cesta: `/ukazky/${p.slug}`,
+    })
+  }
+
+  // Ukázky bez vlastní stránky — našeptávač je pošle na kotvu v rozcestníku.
+  const nazvyDruhu = Object.fromEntries(druhy.map((d) => [d.id, d.label]))
+  for (const p of projekty) {
+    pridej({
+      druh: nazvyDruhu[p.druh] ?? 'Ukázka',
+      nazev: p.title,
+      popis: p.body,
+      klicova: p.tagy,
+      cesta: `/ukazky#${p.druh}`,
     })
   }
 

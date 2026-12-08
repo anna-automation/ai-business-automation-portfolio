@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+﻿import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { cn } from '../../lib/utils.js'
 import { PillButton } from './parts.jsx'
@@ -8,17 +8,17 @@ import LandingPrepinace from './LandingPrepinace.jsx'
 /**
  * Hlavička webu. Leží průhledně nad obsahem a pozadí si vezme až ve chvíli,
  * kdy pod ní začne ujíždět stránka.
- *
- * TODO Anna: „Ceník“ zatím nemá vlastní stránku — odkaz míří na kontakt.
  */
 const NAV = [
-  { to: '/ukazky', label: 'Ukázky' },
+  { to: '/o-nas', label: 'O nás' },
   { to: '/pro-koho', label: 'Pro koho' },
+  { to: '/ukazky', label: 'Ukázky' },
   { to: '/skoleni', label: 'Školení' },
-  { to: '/kontakt', label: 'Ceník' },
+  { to: '/cenik', label: 'Ceník' },
 ]
 
 export default function LandingHeader() {
+  const home = useLocation().pathname === '/'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -59,7 +59,7 @@ export default function LandingHeader() {
           />
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-8 lg:flex" aria-label="Hlavní navigace">
+        <nav className="ml-auto hidden items-center gap-4 xl:gap-8 lg:flex" aria-label="Hlavní navigace">
           {NAV.map((item) => (
             <NavLink
               key={item.label}
@@ -84,11 +84,11 @@ export default function LandingHeader() {
               )}
             </NavLink>
           ))}
+          {home && <a href="#faq" onClick={() => setOpen(false)} className="inline-block px-2 py-2 text-white/85">FAQ</a>}
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
           <LandingPrepinace />
-          <LandingLang />
           <PillButton to="/kontakt" icon={false} className="h-11 px-6 text-[0.96rem]">
             Pojďme to probrat
           </PillButton>
@@ -142,11 +142,11 @@ export default function LandingHeader() {
               >
                 Kontakt
               </NavLink>
-            </nav>
+              {home && <a href="#faq" onClick={() => setOpen(false)} className="inline-block px-2 py-2 text-white/85">FAQ</a>}
+        </nav>
 
-            <div className="mt-2 flex items-center justify-center gap-3 border-t border-white/[0.07] pt-3">
+            <div className="mt-2 flex items-center justify-center border-t border-white/[0.07] pt-3">
               <LandingPrepinace />
-              <LandingLang />
             </div>
           </div>
         </div>
@@ -154,3 +154,4 @@ export default function LandingHeader() {
     </header>
   )
 }
+

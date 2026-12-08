@@ -119,8 +119,8 @@ export default function UkazkyHero({ className }) {
             </h1>
 
             <p className="mt-6 max-w-[38rem] text-[clamp(1rem,1.3vw,1.12rem)] leading-[1.6] text-white/75">
-              Prohlédněte si konkrétní automatizace, workflow a AI řešení z praxe. Filtrovat můžete
-              podle cílové skupiny, kategorie nebo použitých nástrojů.
+              Od základních automatizací přes AI asistenty, video a aplikace na míru až po robotiku.
+              Automatizace si rovnou vyzkoušíte, zbytek je práce, která běží u lidí doma a ve firmách.
             </p>
           </div>
 

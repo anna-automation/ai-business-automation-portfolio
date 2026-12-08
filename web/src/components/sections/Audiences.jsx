@@ -135,7 +135,7 @@ export default function Audiences({ full = false }) {
           className="mt-8 grid gap-5 lg:grid-cols-[1fr_1fr]"
         >
           {/* bolesti */}
-          <div className="card p-6">
+          <div className="card abl-vznos p-6" style={{ '--abl-faze': 0 }}>
             <div className="flex items-start gap-3">
               <span
                 className={cn(
@@ -184,8 +184,9 @@ export default function Audiences({ full = false }) {
           <div className="flex flex-col gap-5">
             <div
               className={cn(
-                'relative overflow-hidden rounded-[var(--radius-card)] border border-accent/30 bg-accent/8 p-6'
+                'abl-vznos relative overflow-hidden rounded-[var(--radius-card)] border border-accent/30 bg-accent/8 p-6'
               )}
+              style={{ '--abl-faze': 2 }}
             >
               <div className="grid-paper-fine absolute inset-0 opacity-50" aria-hidden />
               <p className="label-mono relative">

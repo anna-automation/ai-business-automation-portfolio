@@ -133,7 +133,7 @@ export default function BeforeAfter() {
               <>
                 Více času
                 <br />
-                na to, <span className="text-[var(--lp-pink)]">co má smysl.</span>
+                na to, <span className="text-[var(--lp-pink)]">co má smysl</span>
               </>
             }
           />
